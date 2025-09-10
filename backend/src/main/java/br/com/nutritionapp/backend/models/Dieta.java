@@ -18,12 +18,10 @@ public class Dieta {
 
     private String nome;
     private String descricao;
+    private String observacao;
 
     @Enumerated(EnumType.STRING)
     private Objetivo objetivoDieta;
-
-    private LocalDateTime inicio;
-    private LocalDateTime fim;
 
     @Enumerated(EnumType.STRING)
     private TipoDieta tipo;
