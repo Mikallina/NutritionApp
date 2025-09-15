@@ -1,116 +1,92 @@
-# 📦 Projeto: Sistema de Nutrição com Backend em Java (Spring Boot)
+# 💪 Plataforma de Desafios de Emagrecimento
 
-Este projeto é um sistema completo para acompanhamento de dietas e desafios nutricionais, composto por:
-
-- **📲 App Android (Cliente)** — Para os usuários/pacientes
-- **💻 Aplicativo Desktop (Admin)** — Para o nutricionista controlar tudo
-- **🌐 Backend (Spring Boot)** — API REST central para todos os dados e regras
+Uma aplicação para criação e gestão de desafios de emagrecimento com recursos de gamificação, comunidade e monitoramento por smartbands.
 
 ---
 
-## 🧱 Arquitetura Geral
+## 🔥 Funcionalidades Implementadas
+
+- ✅ Cadastro de desafios, metas e participantes
+- ✅ Envio programado de mensagens motivacionais
+- ✅ Gamificação com sistema de pontuação por ações
+- ✅ Ranking de participantes por desafio
+- ✅ Recompensas por metas batidas
+- ✅ Chat/comunidade entre participantes
+- ✅ Integração com smartbands (dados físicos)
+
+---
+
+## 🧱 Estrutura do Projeto
+
+### 📁 Entidades (JPA)
+
+| Entidade              | Função                                                       |
+|-----------------------|--------------------------------------------------------------|
+| `Desafio`             | Representa o desafio em si                                   |
+| `Usuario`             | Participantes do desafio                                     |
+| `Dieta`, `Alimento`   | Planejamento nutricional (opcional)                          |
+| `MensagemDesafio`     | Mensagens diárias automáticas do desafio                     |
+| `PontuacaoUsuario`    | Armazena pontuação do usuário por ação                       |
+| `Recompensa`          | Define uma recompensa possível (badge, prêmio, etc.)         |
+| `UsuarioRecompensa`   | Liga recompensa a um usuário                                 |
+| `MensagemChat`        | Representa uma mensagem no chat da comunidade                |
+| `DadosSmartband`      | Dados importados de dispositivos inteligentes                |
+
+---
+
+### 🧠 Serviços
+
+Camada responsável pelas regras de negócio:
+
+- `PontuacaoUsuarioService`: adiciona pontos e gera ranking
+- `MensagemChatService`: salva e recupera mensagens
+- `RecompensaService`: cria e lista recompensas
+- `UsuarioRecompensaService`: concede e lista recompensas de um usuário
+- `DadosSmartbandService`: salva e consulta dados de dispositivos
+
+---
+
+### 🌐 Endpoints REST
+
+| Recurso                          | Caminho base                 |
+|----------------------------------|------------------------------|
+| Pontuação / Ranking              | `/api/pontuacoes`           |
+| Recompensas                      | `/api/recompensas`          |
+| Recompensas do usuário           | `/api/usuario-recompensas`  |
+| Chat entre participantes         | `/api/chat`                 |
+| Dados de Smartband               | `/api/smartband`            |
+
+---
+
+### 🧾 Exemplo de DTO
+
+```java
+@Data
+@AllArgsConstructor
+public class UsuarioRankingDTO {
+    private Long idUsuario;
+    private String nome;
+    private Long totalPontos;
+}
 ```
-[ App Android ] <----> [ API Spring Boot ] <----> [ App Desktop (Admin) ]
-|
-v
-[ Banco de Dados MySQL ]
-```
+### 🚀 Próximos Passos
 
----
+- Integração com Fitbit / Google Fit / Apple Health
+- Upload de fotos do progresso
+- Feed diário de atividades
+- Painel administrativo (web)
+- Frontend (React, Angular, Flutter...)
+- Deploy na nuvem (Heroku, Render, AWS)
 
-## ✅ Tecnologias Utilizadas
+### 🛠️ Tecnologias
 
-- **Backend:** Java 17, Spring Boot 3, Spring Web, Spring Data JPA, MySQL
-- **Banco de Dados:** MySQL
-- **Desktop App:** JavaFX (Java 17)
-- **Mobile App:** Android (Java)
-- **API externa (futuro):** Twilio ou 360Dialog para envio de WhatsApp
+- Java 17+
+- Spring Boot 3
+- Spring Data JPA
+- Hibernate
+- Lombok
+- MySql
+- REST API
 
----
-
-## ✅ Etapas do Projeto
-
-### ✅ Fase 1 – Backend Spring Boot (Concluindo)
-
-- [x] Criado com Spring Initializr
-- [x] Conectado ao banco MySQL
-- [x] Entidades:
-    - [x] `User`
-    - [x] `Diet`
-    - [x] `Challenge`
-- [x] Repositórios JPA
-- [x] Endpoints REST:
-    - [x] `/api/users` (GET, POST)
-    - [x] `/api/challenges` (GET, POST)
-- [ ] Associar dietas a usuários via endpoint
-- [ ] Endpoint para enviar mensagem de desafio (integração WhatsApp)
-
----
-
-### 🔜 Fase 2 – Desktop Admin (JavaFX)
-
-- [ ] Criar interface JavaFX
-- [ ] Tela de login do administrador (hardcoded ou JWT)
-- [ ] Tela com listagem e cadastro de usuários
-- [ ] Tela para criar/editar dietas
-- [ ] Tela para criar desafios
-- [ ] Envio de mensagem para usuários (chamada REST para backend)
-
----
-
-### 🔜 Fase 3 – App Android (Java)
-
-- [ ] Tela de login
-- [ ] Visualizar dieta do dia
-- [ ] Visualizar desafio da semana
-- [ ] Botão para abrir WhatsApp com mensagem
-
----
-
-## 🗃 Estrutura de Pastas (Backend)
-```
-nutrition-backend/
-├── src/
-│ ├── main/
-│ │ ├── java/com/nutritionapp/backend/
-│ │ │ ├── controllers/
-│ │ │ ├── models/
-│ │ │ ├── repositories/
-│ │ │ └── NutritionBackendApplication.java
-│ └── resources/
-│ └── application.properties
-├── README.md
-└── .gitignore
-
-```
-
----
-
-## 🔐 Futuro
-
-- [ ] Implementar autenticação JWT com Spring Security (admin)
-- [ ] Logs e monitoramento com Spring Boot Actuator
-- [ ] Documentação da API com Swagger (springdoc-openapi)
-
----
-
-## 📌 Observações
-
-- A estrutura segue o padrão MVC.
-- Todo acesso ao banco é via Spring Data JPA.
-- APIs seguem estilo REST com JSON.
-- Banco MySQL precisa estar rodando localmente com o banco `nutrition_db`.
-
----
-
-## 🏁 Iniciando o Projeto Localmente
-
-1. Crie o banco de dados:
-
-```sql
-CREATE DATABASE nutrition_db;
-
-````
-2. Configure application.properties com seu usuário e senha.
-
-3.  Execute o projeto com IntelliJ (classe NutritionBackendApplication).
+### 👨‍💻 Desenvolvedor
+Michelle do Carmo Borges

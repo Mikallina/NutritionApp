@@ -1,6 +1,5 @@
 package br.com.nutritionapp.backend.models;
 
-import br.com.nutritionapp.backend.models.enums.Objetivo;
 import br.com.nutritionapp.backend.models.enums.Sexo;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -29,4 +28,6 @@ public class Usuario {
     private Sexo sexo;
 
 
+    public Usuario(Long usuarioId) {
+    }
 }

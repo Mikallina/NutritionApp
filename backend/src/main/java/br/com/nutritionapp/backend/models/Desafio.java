@@ -42,5 +42,8 @@ public class Desafio {
             inverseJoinColumns = @JoinColumn(name = "usuario_id")
     )
     private List<Usuario> participantes;
+
+    public Desafio(Long desafioId) {
+    }
 }
 
