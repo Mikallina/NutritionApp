@@ -1,6 +1,7 @@
 package br.com.nutritionapp.backend.models;
 
 import br.com.nutritionapp.backend.models.enums.Objetivo;
+import br.com.nutritionapp.backend.models.enums.StatusDesafio;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -24,6 +25,9 @@ public class Desafio {
 
     @Enumerated(EnumType.STRING)
     private Objetivo objetivo;                  // Enum: EMAGRECER, GANHAR_MASSA, etc.
+
+    @Enumerated(EnumType.STRING)
+    private StatusDesafio status;
 
     private String meta;                        // Exemplo: "Perder 3kg", "Evitar açúcar por 15 dias"
 

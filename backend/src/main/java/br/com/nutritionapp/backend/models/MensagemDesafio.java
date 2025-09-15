@@ -1,9 +1,11 @@
 package br.com.nutritionapp.backend.models;
 
+import br.com.nutritionapp.backend.models.enums.TipoMensagem;
 import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @Entity
@@ -24,4 +26,12 @@ public class MensagemDesafio {
     @ManyToOne
     @JoinColumn(name = "desafio_id")
     private Desafio desafio;
+
+    @ManyToMany
+    private List<Usuario> destinatarios;
+
+    @Enumerated(EnumType.STRING)
+    private TipoMensagem tipoMensagem; // DICA, MOTIVACIONAL, ALERTA, ETC.
+
+
 }

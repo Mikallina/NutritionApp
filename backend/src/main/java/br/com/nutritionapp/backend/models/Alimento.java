@@ -5,6 +5,8 @@ import br.com.nutritionapp.backend.models.enums.CategoriaAlimento;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.List;
+
 @Data
 @Entity
 public class Alimento {
@@ -21,6 +23,10 @@ public class Alimento {
 
     private Double calorias;
     private Double peso;
+
+    @ManyToMany
+    private List<Alimento> alimentos;
+
 
     // private Double carboidratos;
     // private Double proteinas;
