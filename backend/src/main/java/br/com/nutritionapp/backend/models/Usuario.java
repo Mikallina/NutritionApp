@@ -28,9 +28,5 @@ public class Usuario {
     @Enumerated(EnumType.STRING)
     private Sexo sexo;
 
-    @Enumerated(EnumType.STRING)
-    private Objetivo objetivo;
 
-    @OneToOne(mappedBy = "usuario", cascade = CascadeType.ALL)
-    private Dieta dieta;
 }

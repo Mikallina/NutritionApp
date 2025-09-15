@@ -5,8 +5,6 @@ import br.com.nutritionapp.backend.models.enums.TipoDieta;
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.time.LocalDateTime;
-import java.util.List;
 
 @Data
 @Entity
@@ -25,12 +23,4 @@ public class Dieta {
 
     @Enumerated(EnumType.STRING)
     private TipoDieta tipo;
-
-    @ManyToMany
-    @JoinTable(
-            name = "usuarios_dieta",
-            joinColumns = @JoinColumn(name = "dieta_id"),
-            inverseJoinColumns = @JoinColumn(name = "usuario_id")
-    )
-    private List<Usuario> participantes;
 }

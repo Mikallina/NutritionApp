@@ -1,10 +1,12 @@
 package br.com.nutritionapp.backend.models;
 
+import br.com.nutritionapp.backend.models.enums.Objetivo;
 import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 @Data
 @Entity
@@ -14,15 +16,27 @@ public class Desafio {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idDesafio;
 
-    private String titulo;
-    private String descricao;
-
+    private String titulo;                      // Nome do desafio
+    private String descricao;                   // Explicação
     private LocalDate dataInicial;
     private LocalDate dataFinal;
+    private LocalTime horarioEnvioMensagens;    // Envio diário de dicas, por exemplo
 
-    private LocalTime horarioEnvioMensagens;
+    @Enumerated(EnumType.STRING)
+    private Objetivo objetivo;                  // Enum: EMAGRECER, GANHAR_MASSA, etc.
 
-    @ManyToOne
+    private String meta;                        // Exemplo: "Perder 3kg", "Evitar açúcar por 15 dias"
+
+    /*@ManyToOne
     @JoinColumn(name = "dieta_id")
-    private Dieta dieta;
+    private Dieta dieta;                        // Dieta usada no desafio*/
+
+    @ManyToMany
+    @JoinTable(
+            name = "usuarios_desafio",
+            joinColumns = @JoinColumn(name = "desafio_id"),
+            inverseJoinColumns = @JoinColumn(name = "usuario_id")
+    )
+    private List<Usuario> participantes;
 }
+

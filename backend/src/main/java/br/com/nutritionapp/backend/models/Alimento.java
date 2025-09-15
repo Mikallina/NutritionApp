@@ -14,12 +14,12 @@ public class Alimento {
     private Long idAlimento;
 
     @Enumerated(EnumType.STRING)
-    private CategoriaAlimento categoriaAlimento;
+    private CategoriaAlimento categoria;
 
     private String nomeAlimento;
     private String medida;
 
-    private String calorias;
+    private Double calorias;
     private Double peso;
 
     // private Double carboidratos;

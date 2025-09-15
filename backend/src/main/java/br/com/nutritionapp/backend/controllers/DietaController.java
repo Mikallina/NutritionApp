@@ -1,5 +1,6 @@
 package br.com.nutritionapp.backend.controllers;
 
+import br.com.nutritionapp.backend.models.Desafio;
 import br.com.nutritionapp.backend.models.Dieta;
 import br.com.nutritionapp.backend.models.Usuario;
 import br.com.nutritionapp.backend.models.enums.TipoDieta;
@@ -43,15 +44,5 @@ public class DietaController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @PostMapping
-    public ResponseEntity<Dieta> criar(@RequestBody Dieta dieta) {
-        // Valida usuários existentes
-        List<Usuario> usuariosValidos = usuarioRepository.findAllById(
-                dieta.getParticipantes().stream().map(Usuario::getIdUsuario).toList()
-        );
-        dieta.setParticipantes(usuariosValidos);
 
-        Dieta salva = dietaRepository.save(dieta);
-        return ResponseEntity.ok(salva);
-    }
 }
