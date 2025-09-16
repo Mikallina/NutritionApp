@@ -15,7 +15,7 @@ public class PontuacaoService {
 
     private final PontuacaoUsuarioRepository repository;
 
-    public PontuacaoService(PontuacaoUsuarioRepository pontuacaoUsuarioRepository, PontuacaoUsuarioRepository repository) {
+    public PontuacaoService(PontuacaoUsuarioRepository repository) {
         this.repository = repository;
     }
 

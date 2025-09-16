@@ -31,9 +31,9 @@ public class Desafio {
 
     private String meta;                        // Exemplo: "Perder 3kg", "Evitar açúcar por 15 dias"
 
-    /*@ManyToOne
+    @ManyToOne
     @JoinColumn(name = "dieta_id")
-    private Dieta dieta;                        // Dieta usada no desafio*/
+    private Dieta dieta;                        // Dieta usada no desafio
 
     @ManyToMany
     @JoinTable(
@@ -43,7 +43,12 @@ public class Desafio {
     )
     private List<Usuario> participantes;
 
-    public Desafio(Long desafioId) {
+    private double pesoInicial;
+    private double pesoAtual;
+
+    public Desafio(Long idDesafio) {
+    }
+    public Desafio() {
     }
 }
 

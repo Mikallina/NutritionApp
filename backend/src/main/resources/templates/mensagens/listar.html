@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mensagens de Desafio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-4">
+    <h2>Mensagens de Desafio</h2>
+    <a th:href="@{/mensagens/nova}" class="btn btn-primary mb-3">Nova Mensagem</a>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Título</th>
+            <th>Desafio</th>
+            <th>Data de Envio</th>
+            <th>Enviada?</th>
+            <th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="msg : ${mensagens}">
+            <td th:text="${msg.titulo}"></td>
+            <td th:text="${msg.desafio.titulo}"></td>
+            <td th:text="${#temporals.format(msg.dataEnvio, 'dd/MM/yyyy HH:mm')}"></td>
+            <td th:text="${msg.enviada} ? 'Sim' : 'Não'"></td>
+            <td>
+                <a th:href="@{'/mensagens/editar/' + ${msg.id}}" class="btn btn-sm btn-warning">Editar</a>
+                <a th:href="@{'/mensagens/excluir/' + ${msg.id}}" class="btn btn-sm btn-danger">Excluir</a>
+                <form th:action="@{'/mensagens/marcarEnviada/' + ${msg.id}}" method="post" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-success"
+                            th:disabled="${msg.enviada}">Marcar Enviada</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

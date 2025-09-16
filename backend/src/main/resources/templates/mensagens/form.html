@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Criar Mensagem de Desafio</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1 class="mt-4">Criar Mensagem de Desafio</h1>
+    <form th:action="@{/mensagens/desafio}" th:object="${mensagemDesafio}" method="post">
+        <div class="form-group">
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" th:field="*{titulo}" class="form-control" placeholder="Título da Mensagem" required>
+        </div>
+        <div class="form-group">
+            <label for="conteudo">Conteúdo</label>
+            <textarea id="conteudo" th:field="*{conteudo}" class="form-control" placeholder="Conteúdo da Mensagem" required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="dataEnvio">Data de Envio</label>
+            <input type="datetime-local" id="dataEnvio" th:field="*{dataEnvio}" class="form-control" required>
+        </div>
+        <div class="form-group">
+            <label for="tipoMensagem">Tipo de Mensagem</label>
+            <select id="tipoMensagem" th:field="*{tipoMensagem}" class="form-control" required>
+                <option value="DICA">Dica</option>
+                <option value="MOTIVACIONAL">Motivacional</option>
+                <option value="ALERTA">Alerta</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Enviar Mensagem</button>
+        <a href="/mensagens/desafio" class="btn btn-danger">Cancelar</a>
+    </form>
+</div>
+</body>
+</html>

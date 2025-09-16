@@ -1,12 +1,8 @@
 package br.com.nutritionapp.backend.controllers;
 
-import br.com.nutritionapp.backend.models.Desafio;
+
 import br.com.nutritionapp.backend.models.Dieta;
-import br.com.nutritionapp.backend.models.Usuario;
-import br.com.nutritionapp.backend.models.enums.TipoDieta;
-import br.com.nutritionapp.backend.repositories.DietaRepository;
-import br.com.nutritionapp.backend.repositories.UsuarioRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import br.com.nutritionapp.backend.services.DietaService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,33 +12,21 @@ import java.util.List;
 @RequestMapping("/api/dietas")
 public class DietaController {
 
+    private final DietaService dietaService;
 
-    private final DietaRepository dietaRepository;
-
-
-    private final UsuarioRepository usuarioRepository;
-
-    public DietaController(DietaRepository dietaRepository, UsuarioRepository usuarioRepository) {
-        this.dietaRepository = dietaRepository;
-        this.usuarioRepository = usuarioRepository;
+    public DietaController(DietaService dietaService) {
+        this.dietaService = dietaService;
     }
 
     @GetMapping
     public List<Dieta> listarTodas() {
-        return dietaRepository.findAll();
-    }
-
-    @GetMapping("/tipo/{tipo}")
-    public List<Dieta> listarPorTipo(@PathVariable TipoDieta tipo) {
-        return dietaRepository.findByTipo(tipo);
+        return dietaService.listarTodas();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<Dieta> buscarPorId(@PathVariable Long id) {
-        return dietaRepository.findById(id)
+        return dietaService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
-
-
 }

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - NutritionApp</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1 th:text="${message}">Mensagem de Boas-Vindas</h1>
+
+    <!-- Navegação -->
+    <div>
+        <a class="btn btn-primary" href="/desafios">Criar Desafio</a>
+        <a class="btn btn-secondary" href="/dietas">Criar Dieta</a>
+        <a class="btn btn-success" href="/mensagens">Criar Mensagem de Desafio</a>
+        <a class="btn btn-warning" href="/ranking">Ranking de Usuários</a>
+    </div>
+</div>
+</body>
+</html>

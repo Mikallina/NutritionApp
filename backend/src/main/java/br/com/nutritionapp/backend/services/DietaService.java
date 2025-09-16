@@ -28,6 +28,10 @@ public class DietaService {
         return dietaRepository.save(dieta);
     }
 
+    public void deletar(Long id) {
+        dietaRepository.deleteById(id);
+    }
+
     public Dieta atualizar(Long id, Dieta dietaAtualizada){
         return  dietaRepository.findById(id).map(d -> {
             d.setDescricao(dietaAtualizada.getDescricao());

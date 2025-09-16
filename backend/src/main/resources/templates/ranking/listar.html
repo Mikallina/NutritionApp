@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Ranking de Usuários</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+</head>
+<body>
+<div class="container mt-4">
+    <h1>Ranking de Usuários</h1>
+
+    <table class="table table-striped mt-3">
+        <thead class="thead-dark">
+        <tr>
+            <th>Posição</th>
+            <th>Usuário</th>
+            <th>Pontuação</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Exemplo estático, substitua por lista do model -->
+        <tr>
+            <td>1</td>
+            <td>João</td>
+            <td>1500</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Maria</td>
+            <td>1400</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Carlos</td>
+            <td>1300</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <a href="/ranking/form" class="btn btn-primary">Adicionar novo Ranking</a>
+    <a href="/home" class="btn btn-secondary ml-2">Voltar para Home</a>
+</div>
+</body>
+</html>

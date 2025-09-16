@@ -11,7 +11,7 @@ public class UsuarioRecompensa {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long idUsuarioRecompensa;
 
     @ManyToOne
     private Usuario usuario;
