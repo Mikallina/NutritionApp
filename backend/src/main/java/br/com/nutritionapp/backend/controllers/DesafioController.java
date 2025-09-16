@@ -24,11 +24,6 @@ public class DesafioController {
         return desafioService.listarTodos();
     }
 
-    @PostMapping
-    public ResponseEntity<Desafio> inserirDesafio(@RequestBody Desafio desafio){
-        return ResponseEntity.ok(desafioService.salvar(desafio));
-    }
-
     @GetMapping("/{id}")
     public ResponseEntity<Desafio> buscarPorId(@PathVariable Long id) {
         return desafioService.buscarPorId(id)

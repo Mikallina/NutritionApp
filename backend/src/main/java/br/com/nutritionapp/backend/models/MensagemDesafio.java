@@ -23,7 +23,7 @@ public class MensagemDesafio {
     @Column(nullable = false)
     private boolean enviada = false;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "desafio_id")
     private Desafio desafio;
 

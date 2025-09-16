@@ -18,19 +18,16 @@ public class Alimento {
     @Enumerated(EnumType.STRING)
     private CategoriaAlimento categoria;
 
-    private String nomeAlimento;
-    private String medida;
-
-    private Double calorias;
-    private Double peso;
-
     @ManyToMany
     private List<Alimento> alimentos;
 
-
-    // private Double carboidratos;
-    // private Double proteinas;
-    // private Double gordura;
+    private String nomeAlimento;
+    private String medida;
+    private Double calorias;
+    private Double peso;
+    private Double carboidratos;
+    private Double proteinas;
+    private Double gordura;
 
 
 
